@@ -1,0 +1,52 @@
+name: Monthly visa page check
+
+on:
+  schedule:
+    # 1st of every month at 00:00 UTC (9:30 am in Darwin)
+    - cron: "0 0 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: visa-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Visit official visa pages and compare with last month
+        id: check
+        run: node --experimental-strip-types --no-warnings scripts/check-visa-pages.ts
+
+      - name: Save updated snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add visa-watch/snapshots visa-watch/report.md
+          if git diff --cached --quiet; then
+            echo "No snapshot changes to commit."
+          else
+            git commit -m "Visa page snapshots: ${{ steps.check.outputs.date }}"
+            git push
+          fi
+
+      - name: Open an issue if something needs review
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create visa-check --color 0aa898 --description "Monthly visa page check" 2>/dev/null || true
+          gh issue create \
+            --title "Visa pages to review: ${{ steps.check.outputs.date }}" \
+            --label visa-check \
+            --body-file visa-watch/report.md

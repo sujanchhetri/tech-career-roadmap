@@ -1,0 +1,16 @@
+[
+  { "id": "au-482", "country": "au", "name": "Australia: Skills in Demand visa (482)", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-482" },
+  { "id": "au-189", "country": "au", "name": "Australia: Skilled Independent visa (189)", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189" },
+  { "id": "us-h1b", "country": "us", "name": "United States: H-1B specialty occupations", "url": "https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations" },
+  { "id": "ca-ee-categories", "country": "ca", "name": "Canada: Express Entry category-based selection", "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html" },
+  { "id": "uk-skilled-worker-salary", "country": "uk", "name": "UK: Skilled Worker visa salary rules", "url": "https://www.gov.uk/skilled-worker-visa/your-job" },
+  { "id": "uk-graduate", "country": "uk", "name": "UK: Graduate visa", "url": "https://www.gov.uk/graduate-visa" },
+  { "id": "de-blue-card", "country": "de", "name": "Germany: EU Blue Card", "url": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card" },
+  { "id": "de-opportunity-card", "country": "de", "name": "Germany: Opportunity Card", "url": "https://www.make-it-in-germany.com/en/visa-residence/types/job-search-opportunity-card" },
+  { "id": "nl-income", "country": "nl", "name": "Netherlands: income requirements (highly skilled migrant)", "url": "https://ind.nl/en/required-amounts-income-requirements" },
+  { "id": "ie-critical-skills", "country": "ie", "name": "Ireland: Critical Skills Employment Permit", "url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/" },
+  { "id": "sg-ep", "country": "sg", "name": "Singapore: Employment Pass eligibility", "url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility" },
+  { "id": "ae-golden", "country": "ae", "name": "UAE: Golden Visa", "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/golden-visa" },
+  { "id": "jp-isa", "country": "jp", "name": "Japan: Immigration Services Agency (English)", "url": "https://www.isa.go.jp/en/" },
+  { "id": "nz-aewv", "country": "nz", "name": "New Zealand: Accredited Employer Work Visa", "url": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/accredited-employer-work-visa" }
+]

@@ -70,7 +70,16 @@ Each career has trait weights (for example, Data Analyst: data 3, business 2, lo
 
 ## Keeping visa info current
 
-Country notes live in `src/data/countries.ts` with a `COUNTRIES_UPDATED` date. A monthly review checks each country's official sources and opens a pull request with any changes.
+Country notes live in `src/data/countries.ts` with a `COUNTRIES_UPDATED` date.
+
+A GitHub Actions workflow (`.github/workflows/visa-check.yml`) runs on the 1st of every month:
+
+1. It visits each official page in `visa-watch/pages.json` (immigration sites for 11 countries).
+2. It extracts the main text, ignoring menus, footers, cookie banners and "last updated" lines.
+3. It compares the text with last month's snapshot in `visa-watch/snapshots/` and commits the new snapshots, so every change has a full diff.
+4. If a page changed, or couldn't be reached, it opens an issue labelled `visa-check` showing the added and removed lines.
+
+The watcher flags changes. It doesn't rewrite the site, so review the issue and update `countries.ts` by hand. Some government sites block automated visitors; those show up under "Couldn't check". Run it any time from **Actions → Monthly visa page check → Run workflow**.
 
 ## Disclaimer
 
