@@ -43,8 +43,6 @@ jobs:
 
       - name: Build (engine → wasm, then TypeScript + Vite)
         run: npm run build
-        env:
-          VITE_GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
 
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'

@@ -3,7 +3,6 @@ import { CAREERS, CATEGORIES, TRAIT_LABELS } from "./data/careers";
 import { COUNTRIES, COUNTRIES_UPDATED } from "./data/countries";
 import { QUESTIONS, STAGE_NOTES, LEARN_NOTES } from "./questions";
 import { loadEngine, rank, plan, version, type Profile } from "./engine";
-import { startTracking, trackRoute, fetchVisits, visitsEnabled } from "./visits";
 import type { Answers, Career, CategoryId, Country, LearnStyle, Match, Stage, Trait, WorkStyle } from "./types";
 
 /* ---------- Storage (safe) ---------- */
@@ -17,7 +16,6 @@ const store = {
 };
 
 let answers: Answers = store.get<Answers>("tp:answers", {});
-let visitCount: number | null = null;
 let matchedOnce = false;
 
 /* ---------- Helpers ---------- */
@@ -176,7 +174,7 @@ function viewHome(): string {
       ${aurora}<div class="grid-bg" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div>
-          <span class="chip-live"><span class="pulse"></span>${visitsEnabled ? `<span data-visits>Loading visits…</span>` : "Free · No sign-up · 2 minutes"}</span>
+          <span class="chip-live"><span class="pulse"></span>Free · No sign-up · 2 minutes</span>
           <h1>${words.map((w, i) => `<span class="word${i >= 2 && i <= 2 ? " hl" : ""}" style="--i:${i}">${w}</span>`).join(" ")}</h1>
           <p class="lead">Answer 9 quick questions. Get matched with tech careers that suit you, a step-by-step roadmap, and job market notes for the country you want to work in.</p>
           <div class="btn-row">
@@ -444,12 +442,6 @@ function enhance(): void {
   requestAnimationFrame(() => requestAnimationFrame(() => {
     app.querySelectorAll<HTMLElement>("[data-fit]").forEach(el => { el.style.width = `${el.dataset.fit}%`; });
   }));
-  // Visits
-  app.querySelectorAll<HTMLElement>("[data-visits]").forEach(el => {
-    if (visitCount === null) { el.textContent = "Free · No sign-up · 2 minutes"; return; }
-    el.textContent = "0 visits";
-    countUp(el, visitCount, 1600, " site visits");
-  });
   updateRail();
 }
 
@@ -535,7 +527,6 @@ async function render(): Promise<void> {
   swap(html);
   const h = app.querySelector("h1, h2");
   document.title = (parts[0] && h ? `${h.textContent} · ` : "") + "TechPath — find your tech career";
-  trackRoute();
 }
 
 /* ---------- Events ---------- */
@@ -640,16 +631,6 @@ async function boot(): Promise<void> {
   window.addEventListener("hashchange", () => { void render(); });
   await render();
 
-  startTracking();
-  const n = await fetchVisits();
-  if (n !== null) {
-    visitCount = n;
-    const foot = document.getElementById("visits-footer");
-    if (foot) { foot.hidden = false; foot.textContent = `👀 ${fmt(n)} site visits`; }
-    app.querySelectorAll<HTMLElement>("[data-visits]").forEach(el => countUp(el, n, 1600, " site visits"));
-  } else {
-    app.querySelectorAll<HTMLElement>("[data-visits]").forEach(el => { el.textContent = "Free · No sign-up · 2 minutes"; });
-  }
 }
 
 void boot();

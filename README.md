@@ -11,7 +11,7 @@ An animated, no-sign-up site that asks 9 quick questions, matches you with tech 
 - **Rust/WebAssembly matching engine:** scores every career, explains why each fits, and builds the roadmap timeline
 - **Personal roadmap:** four phases timed to your hours and starting point, plus a checklist with progress saved in the browser and confetti when you finish a phase
 - **14 job markets:** hubs, visa routes, job boards, local tips and official government links. Reviewed monthly.
-- **Site visits counter** via GoatCounter (free, open source, no cookies)
+- **Visitor counter** in the footer, via [hits.sh](https://hits.sh) (no account needed)
 - Animated hero road, page transitions, scroll reveals and count-ups. All of it respects `prefers-reduced-motion`.
 - Light and dark mode, mobile-first, printable roadmaps, shareable links
 
@@ -22,7 +22,7 @@ An animated, no-sign-up site that asks 9 quick questions, matches you with tech 
 | Matching engine | Rust → WebAssembly (`wasm-bindgen`, `wasm-pack`) |
 | Front end | TypeScript (strict), Vite, plain CSS animations |
 | Hosting | GitHub Pages, deployed by GitHub Actions |
-| Analytics | GoatCounter (optional) |
+| Visitor counter | hits.sh badge |
 
 ```
 engine/               Rust crate: ranking + timeline, with unit tests
@@ -31,7 +31,6 @@ src/
   main.ts             views, routing, animations
   engine.ts           typed wrapper around the wasm module
   questions.ts        quiz questions and notes
-  visits.ts           GoatCounter tracking + visit count
   data/careers.ts     21 careers with roadmaps and resources
   data/countries.ts   14 job markets and visa routes
   styles.css
@@ -57,12 +56,6 @@ Pushing to `main` runs the workflow, which tests the engine, builds wasm and the
 
 One-time setup: **Settings → Pages → Source: GitHub Actions**.
 
-### Site visits (optional)
-
-1. Create a free site at [goatcounter.com](https://www.goatcounter.com) (for example `techpath` → `techpath.goatcounter.com`)
-2. In GoatCounter: **Settings → Allow adding visitor counts on your website**
-3. In this repo: **Settings → Secrets and variables → Actions → Variables → New variable** named `GOATCOUNTER_CODE`, with your code (for example `techpath`)
-4. Re-run the workflow. With no code set, the counter stays hidden.
 
 ## How matching works
 
