@@ -1,3 +1,5 @@
+import type { Career, CategoryId, Trait } from "../types";
+
 /*
  * Career data for TechPath.
  * traits: how strongly each interest fits the role (0-3).
@@ -6,7 +8,7 @@
  * months: rough time to be job-ready from scratch at ~10 hours a week.
  * phases: [title, [items]] in order. Phase 3 is always projects.
  */
-const TRAIT_LABELS = {
+export const TRAIT_LABELS: Record<Trait, string> = {
   build_ui: "building things people use",
   logic: "solving logic problems",
   data: "working with data",
@@ -22,7 +24,7 @@ const TRAIT_LABELS = {
   quality: "making sure things work properly"
 };
 
-const CATEGORIES = {
+export const CATEGORIES: Record<CategoryId, string> = {
   build: "Build software",
   data: "Data & AI",
   secure: "Security",
@@ -31,7 +33,7 @@ const CATEGORIES = {
   bridge: "Business & communication"
 };
 
-const CAREERS = [
+export const CAREERS: Career[] = [
   {
     id: "frontend", title: "Frontend Developer", icon: "🖥️", cat: "build",
     blurb: "Builds the parts of websites and web apps that people see, click and use.",

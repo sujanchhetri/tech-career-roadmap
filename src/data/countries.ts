@@ -1,10 +1,12 @@
+import type { Country } from "../types";
+
 /*
  * Country job market notes. Checked December 2026.
  * Visa rules change often. Each entry links to the official government site.
  */
-const COUNTRIES_UPDATED = "December 2026";
+export const COUNTRIES_UPDATED = "December 2026";
 
-const COUNTRIES = [
+export const COUNTRIES: Country[] = [
   {
     id: "au", name: "Australia", flag: "🇦🇺",
     hubs: ["Sydney", "Melbourne", "Brisbane", "Canberra", "Perth"],

@@ -1,6 +1,6 @@
 # 🧭 TechPath — find your tech career
 
-A free, no-sign-up site that asks 9 quick questions, matches you with tech careers that suit you, and gives you a step-by-step roadmap plus job market and visa notes for the country you want to work in.
+An animated, no-sign-up site that asks 9 quick questions, matches you with tech careers using a **Rust engine compiled to WebAssembly**, and gives you a step-by-step roadmap plus job market and visa notes for the country you want to work in.
 
 **Live:** https://sujanchhetri.github.io/tech-career-roadmap/
 
@@ -8,46 +8,69 @@ A free, no-sign-up site that asks 9 quick questions, matches you with tech caree
 
 - **Clickable quiz:** stage of life, interests, ideal workday, coding and maths comfort, work style, learning style, weekly hours, and target country
 - **21 tech careers** across six groups: software, data and AI, security, infrastructure and IT, design and product, and business and communication
-- **Matching with reasons:** each result explains *why* it fits you
-- **Personal roadmap:** four phases with a timeline based on your weekly hours and starting point, plus a checklist that saves your progress in the browser
-- **Certifications, free resources, entry-level job titles and outlook** for each role
-- **14 job markets:** Australia, US, Canada, UK, Germany, Netherlands, Ireland, Singapore, UAE, Japan, New Zealand, India, remote, and "my country", each with hubs, visa routes, job boards, tips and an official government link
-- Browse all careers without taking the quiz
-- Shareable roadmap links, print or save as PDF, light and dark mode, mobile-first
+- **Rust/WebAssembly matching engine:** scores every career, explains why each fits, and builds the roadmap timeline
+- **Personal roadmap:** four phases timed to your hours and starting point, plus a checklist with progress saved in the browser and confetti when you finish a phase
+- **14 job markets:** hubs, visa routes, job boards, local tips and official government links. Reviewed monthly.
+- **Site visits counter** via GoatCounter (free, open source, no cookies)
+- Animated hero road, page transitions, scroll reveals and count-ups. All of it respects `prefers-reduced-motion`.
+- Light and dark mode, mobile-first, printable roadmaps, shareable links
 
-## Tech
+## Tech stack
 
-Plain HTML, CSS and JavaScript. No build step and no dependencies.
+| Part | Tech |
+|---|---|
+| Matching engine | Rust → WebAssembly (`wasm-bindgen`, `wasm-pack`) |
+| Front end | TypeScript (strict), Vite, plain CSS animations |
+| Hosting | GitHub Pages, deployed by GitHub Actions |
+| Analytics | GoatCounter (optional) |
 
 ```
-index.html
-css/style.css
-js/data-careers.js    # careers, traits, roadmaps, resources
-js/data-countries.js  # job markets and visa routes
-js/app.js             # quiz, scoring, routing, rendering
+engine/               Rust crate: ranking + timeline, with unit tests
+  src/lib.rs
+src/
+  main.ts             views, routing, animations
+  engine.ts           typed wrapper around the wasm module
+  questions.ts        quiz questions and notes
+  visits.ts           GoatCounter tracking + visit count
+  data/careers.ts     21 careers with roadmaps and resources
+  data/countries.ts   14 job markets and visa routes
+  styles.css
+.github/workflows/deploy.yml
 ```
 
 ## Run locally
 
-Open `index.html` in a browser, or:
+You need Node 22+, Rust with the `wasm32-unknown-unknown` target, and wasm-pack.
 
 ```bash
-python3 -m http.server 8000
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack
+npm install
+npm run dev        # builds the engine, then starts Vite
+npm test           # Rust unit tests
+npm run build      # production build in dist/
 ```
 
-## Deploy to GitHub Pages
+## Deploy
 
-1. Push to a repo named `tech-career-roadmap`
-2. Settings → Pages → Source: *Deploy from a branch* → `main` / root
-3. Your site is live at `https://<username>.github.io/tech-career-roadmap/`
+Pushing to `main` runs the workflow, which tests the engine, builds wasm and the site, and deploys to GitHub Pages.
+
+One-time setup: **Settings → Pages → Source: GitHub Actions**.
+
+### Site visits (optional)
+
+1. Create a free site at [goatcounter.com](https://www.goatcounter.com) (for example `techpath` → `techpath.goatcounter.com`)
+2. In GoatCounter: **Settings → Allow adding visitor counts on your website**
+3. In this repo: **Settings → Secrets and variables → Actions → Variables → New variable** named `GOATCOUNTER_CODE`, with your code (for example `techpath`)
+4. Re-run the workflow. With no code set, the counter stays hidden.
 
 ## How matching works
 
-Each career has trait weights (for example, Data Analyst: data 3, business 2, logic 1). Your interest and workday answers build your own trait profile, and the score is the overlap between the two. Penalties apply when a role needs more coding or maths than you want, and a bonus applies when the work style matches.
+Each career has trait weights (for example, Data Analyst: data 3, business 2, logic 1). Your interest and workday answers build your own trait profile, and the Rust engine scores the overlap. Penalties apply when a role needs more coding or maths than you want, and a bonus applies when the work style matches. Scores are normalised into a fit percentage for the animated meters.
 
-## Updating country info
+## Keeping visa info current
 
-Visa rules change often. Country notes were last checked in **December 2026**. Update `COUNTRIES_UPDATED` and the entries in `js/data-countries.js` when you refresh them.
+Country notes live in `src/data/countries.ts` with a `COUNTRIES_UPDATED` date. A monthly review checks each country's official sources and opens a pull request with any changes.
 
 ## Disclaimer
 

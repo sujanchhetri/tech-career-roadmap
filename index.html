@@ -4,31 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TechPath — Find your tech career and get a roadmap</title>
-  <meta name="claude:search" content="A tech career finder quiz. Visitors tap through nine questions about interests, coding and maths comfort, work style and target country, then get matched tech roles and a four-phase learning roadmap with a progress checklist. Includes job market and visa notes for top tech countries. Similar to a career aptitude test or roadmap.sh.">
-
-  <meta name="description" content="Answer a few quick questions, find the tech careers that fit you, and get a step-by-step roadmap plus job market info for the country you want to work in.">
-  <meta name="theme-color" content="#0f1222">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="Answer 9 quick questions, find the tech careers that fit you, and get a step-by-step roadmap plus job market and visa notes for the country you want to work in.">
+  <meta name="theme-color" content="#0a1024">
+  <meta property="og:title" content="TechPath — Find your path into tech">
+  <meta property="og:description" content="A 9-question quiz that matches you with 21 tech careers and gives you a roadmap, plus job market notes for 14 countries.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230a1024'/><path d='M14 48 C 30 48, 22 30, 36 30 S 46 16, 52 14' stroke='%232ee6cf' stroke-width='6' fill='none' stroke-linecap='round'/><circle cx='52' cy='14' r='6' fill='%23ff7a59'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <header class="topbar">
-    <a href="#/" class="brand" aria-label="TechPath home"><span class="brand-mark">🧭</span> TechPath</a>
+    <a href="#/" class="brand" aria-label="TechPath home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 50 C 30 50, 20 30, 36 30 S 48 14, 54 12" /><circle cx="54" cy="12" r="6" /></svg>
+      TechPath
+    </a>
     <nav class="topnav">
-      <a href="#/browse">All careers</a>
+      <a href="#/browse">Careers</a>
       <a href="#/countries">Countries</a>
+      <a href="#/quiz/0" class="nav-cta">Take the quiz</a>
     </nav>
   </header>
 
-  <main id="app" tabindex="-1" aria-live="polite"></main>
+  <main id="app" tabindex="-1">
+    <div class="boot"><span class="loader-dot"></span><span class="loader-dot"></span><span class="loader-dot"></span></div>
+  </main>
 
   <footer class="footer">
-    <p>Built by <a href="https://sujan.najusdigital.com/" target="_blank" rel="noopener">Sujan Chhetri</a> · <a href="https://github.com/sujanchhetri/tech-career-roadmap" target="_blank" rel="noopener">Source on GitHub</a></p>
-    <p class="muted small">Visa and job market notes were checked in December 2026. Rules change often, so always confirm on the official government site linked for each country. This is general guidance, not migration or career advice.</p>
+    <p class="visits-line" id="visits-footer" hidden></p>
+    <p>Built by <a href="https://sujan.najusdigital.com/" target="_blank" rel="noopener">Sujan Chhetri</a> · <a href="https://github.com/sujanchhetri/tech-career-roadmap" target="_blank" rel="noopener">Source on GitHub</a> · <span id="engine-version">Rust + WebAssembly engine</span></p>
+    <p class="muted small">Visa and job market notes are reviewed monthly. Rules change often, so always confirm on the official government site linked for each country. General guidance only, not migration or career advice.</p>
   </footer>
 
-  <script src="js/data-careers.js"></script>
-  <script src="js/data-countries.js"></script>
-  <script src="js/app.js"></script>
+  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
